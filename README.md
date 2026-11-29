@@ -47,7 +47,7 @@
 - **The mesh.** Run several boards on a long-range mesh and see the whole fleet from one phone. Remote nodes (Detector, Sky-Spy, Wardriver) install and join it straight from the web flasher, and firmware updates travel over the mesh too. A node with no GPS rides with your Recon, or with your phone, and goes on the map where it goes.
 - **Talk and chat.** A walkie-talkie for the fleet over the mesh, from the Recon's own button and microphone or the app's microphone (wideband from the app), and conversations of text, pictures and voice messages: the fleet's room, a direct message, or a group, each direct message and group sealed under a key of its own. Give any conversation a photo from your phone or computer.
 - **Home Assistant.** What your boards detect, as Home Assistant entities its automations act on: an event for each detection, drone and FPV find, and sensors for an alert, a tracker, a drone or FPV video nearby. It goes over MQTT with Home Assistant's discovery, from the phone or the computer, and is off until you switch it on. Positions go only if you allow them, and the wardrive never goes.
-- **Firmware.** The app carries the firmware for your OUI SPY boards and updates them over Bluetooth, USB or the mesh. A new board's first install is done with the web flasher.
+- **Firmware.** The app carries the firmware for your OUI SPY boards and your Recon, and updates them over Bluetooth, USB or the mesh. It checks your Recon each time it links and says when the Recon's firmware is older than its own. A new board's first install is done with the web flasher.
 - **On the desktop.** The same app on macOS and Linux.
 
 ## A tour of the app
@@ -352,6 +352,8 @@ Devices > Hunt: the detections and wardrive sightings you can hunt, newest first
 <table><tr><td width="340" valign="top"><ol><li><b>Hunting now</b>: What the Recon is hunting and its signal; tap to open the hunt, STOP ends it.</li><li><b>Detections or wardrive</b>: Hunt a detection, or any device a wardrive heard; MAC types an address in.</li><li><b>Live or history</b>: Detections heard in the last 5 minutes, or all of them, each device once.</li><li><b>The hunted device</b>: The device being hunted, in green. Tap any row to open its hunt (FIND IT); Hunt it on the Recon there sets the Recon on it.</li><li><b>A detection</b>: Each detection with its MAC, when it was heard, by which node, and its signal; newest first.</li></ol></td></tr></table>
 <br clear="left">
 
+**PROBES**, beside DETECTIONS and WARDRIVE, lists every device heard asking for Wi-Fi networks since the app opened, each once with the networks it asked for, newest first. Tap one to hunt it: FIND IT takes the probe requests it sends as its signal when nothing else hears it. On a Recon, Hunt it on the Recon for a steadier reading: its C5 then listens for every frame from that device.
+
 #### Fox hunt: find it
 
 FIND IT on the WatchGuard in-car camera: the Recon's foxhunter reading, a pulse that quickens as you get closer, and a spin sweep with the yagi under way.
@@ -521,7 +523,16 @@ Any photo on your phone or computer can stand for a conversation. On its info pa
 
 ### Firmware
 
-The app carries the firmware for your OUI SPY boards and updates them over Bluetooth, USB or the mesh, one node at a time, checking each image before it is sent. A new board's first install is done with the [web flasher](https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/).
+The app carries the firmware for your OUI SPY boards and your Recon, and updates them over Bluetooth, USB or the mesh, one node at a time, checking each image before it is sent. A new board's first install is done with the [web flasher](https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/).
+
+#### Your Recon's firmware
+
+The app carries your Recon's own firmware: its display's and its C5's scanner's. Each time a Recon links, over Bluetooth or USB, the app reads what it runs. When a part is older than the app's, **Fleet** shows **Update** in amber where **Firmware** was, and **Firmware > Your Recon** lists each part as **Current** or with an **Update** button. Nothing pops up.
+
+- **The display** installs its update and restarts into it, as an OUI SPY does.
+- **The C5's scanner** goes through the display. An update never goes into the slot the C5 runs, so the C5 runs its FPV receiver while its scanner's slot is written, then goes back to its scanner. The app reads back the build in that slot before it says the update is done.
+- **Keep the Recon on and linked** until it says done: a few minutes over Bluetooth.
+- **The C5's FPV receiver** keeps the build it came with: it is not in the app yet.
 
 #### Firmware over the mesh
 
