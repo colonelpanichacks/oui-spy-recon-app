@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Drones, trackers, cameras and the radios around you, on your phone and on a map.</b><br>
-  The app for your OUI SPY boards. Android and macOS, with Linux coming.<br>
+  The app for your OUI SPY boards. Android, macOS and Linux.<br>
   No board yet? Get an OUI SPY at <a href="https://colonelpanic.tech/#products"><b>colonelpanic.tech</b></a>.
 </p>
 
@@ -29,7 +29,7 @@
 ## Get started
 
 1. **Get an OUI SPY.** The boards are at [colonelpanic.tech](https://colonelpanic.tech/#products).
-2. **Install the app.** Download it for your Android phone or your Mac from [Releases](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/latest).
+2. **Install the app.** Download it for your Android phone, your Mac or your Linux PC from [Releases](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/latest).
 3. **Flash your OUI SPY.** Open the [OUI SPY web flasher](https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/) in Chrome or Edge on a computer and keep **OUI SPY for the app** picked. Plug the board in with a USB-C data cable, click **Connect**, pick its port, then install it. Later builds come from the app, over Bluetooth, USB or the mesh.
 4. **Connect.** Open the app, go to **Settings > Connections**, switch on **Board over Bluetooth** and tap it to pick your board. The first time, it asks for the board's PIN: **123456** on a new OUI SPY (change it with `blepin` in the app's Console while the board is on USB).
 5. **Keep it current.** New firmware for your board comes with the app: install it from the app's **Firmware** page. The app looks here for its own updates, and you install one from **Settings**.
@@ -45,9 +45,9 @@
 - **Device pages.** Name a device, group it, keep notes, watch it, mute its alerts, hunt it and export it. A drone's page also tags it friendly, neutral, suspicious or hostile, shows it on the map and follows it.
 - **Triangulation.** Three boards placed on the map that hear the same device put it on the map.
 - **The mesh.** Run several boards on a long-range mesh and see the whole fleet from one phone. Remote nodes (Detector, Sky-Spy, Wardriver) install and join it straight from the web flasher, and firmware updates travel over the mesh too.
-- **Home Assistant.** What your boards detect, as Home Assistant entities its automations act on: an event for each detection, drone and FPV find, and sensors for an alert, a tracker, a drone or FPV video nearby. It goes over MQTT with Home Assistant's discovery, from the phone or the Mac, and is off until you switch it on. Positions go only if you allow them, and the wardrive never goes.
+- **Home Assistant.** What your boards detect, as Home Assistant entities its automations act on: an event for each detection, drone and FPV find, and sensors for an alert, a tracker, a drone or FPV video nearby. It goes over MQTT with Home Assistant's discovery, from the phone or the computer, and is off until you switch it on. Positions go only if you allow them, and the wardrive never goes.
 - **Firmware.** The app carries the firmware for your OUI SPY boards and updates them over Bluetooth, USB or the mesh. A new board's first install is done with the web flasher.
-- **On the desktop.** The same app on macOS. Linux is coming.
+- **On the desktop.** The same app on macOS and Linux.
 
 ## A tour of the app
 
@@ -59,7 +59,7 @@ Every screen below is the app itself, drawn with made-up data: a park in Denver,
 
 ### Linking a board
 
-Link a board over Bluetooth, or with a USB cable to a phone or a Mac. With nothing linked, the app says so and points you to Connections.
+Link a board over Bluetooth, or with a USB cable to a phone or a computer. With nothing linked, the app says so and points you to Connections.
 
 #### First launch
 
@@ -74,7 +74,7 @@ The app as it first opens, before any board is linked: the Devices tab, empty, s
 Settings > Connections on a first launch: switch on Board over Bluetooth and tap it to pick your Recon, or plug a board into the phone.
 
 <img src="img/walkthrough/02-connections.png" width="300" align="left" alt="Connect a board">
-<table><tr><td width="340" valign="top"><ol><li><b>Board over Bluetooth</b>: Switch it on, then tap the row to pick your Recon or OUI SPY from the boards nearby. Left on Automatic, a phone takes the closest board, a Recon first; a Mac links only to the board picked.</li><li><b>Board on USB</b>: A Recon or OUI SPY plugged into the phone with a USB OTG cable.</li><li><b>Home dashboard</b>: The optional home dashboard, found on this network or at the host below.</li><li><b>Link state</b>: Each link says Off, Waiting, Not connected, Connecting or Live (Home down when the mesh&#x27;s home is silent; Refused when the dashboard turns the app away).</li><li><b>Back</b>: Back to the tabs.</li></ol></td></tr></table>
+<table><tr><td width="340" valign="top"><ol><li><b>Board over Bluetooth</b>: Switch it on, then tap the row to pick your Recon or OUI SPY from the boards nearby. Left on Automatic, a phone takes the closest board, a Recon first; a computer links only to the board picked.</li><li><b>Board on USB</b>: A Recon or OUI SPY plugged into the phone with a USB OTG cable.</li><li><b>Home dashboard</b>: The optional home dashboard, found on this network or at the host below.</li><li><b>Link state</b>: Each link says Off, Waiting, Not connected, Connecting or Live (Home down when the mesh&#x27;s home is silent; Refused when the dashboard turns the app away).</li><li><b>Back</b>: Back to the tabs.</li></ol></td></tr></table>
 <br clear="left">
 
 #### Settings: connections
@@ -598,11 +598,46 @@ The newest version is on the [Releases](https://github.com/colonelpanichacks/oui
 |---|---|
 | Android 9 and newer | `oui-spy-recon-<version>.apk` |
 | macOS | `oui-spy-recon-<version>-macos.zip` |
+| Linux, 64-bit PC (x86-64) | `oui-spy-recon-<version>-linux-x64.tar.gz` |
 
 **Android.** Open the APK on the phone and allow the install when Android asks.
 
 **macOS.** Unzip it and move `OUI SPY.app` to Applications. The first time you open it, macOS asks
 you to confirm: open System Settings, Privacy & Security, and choose Open Anyway.
+
+**Linux.** For a 64-bit PC with glibc 2.38 or newer: Ubuntu 24.04, Linux Mint 22, Debian 13,
+Fedora 39, Arch, or newer. Unpack it into a folder of its own, and run `ouispy_mesh` from it:
+
+    mkdir -p ~/Applications
+    tar -xzf oui-spy-recon-<version>-linux-x64.tar.gz -C ~/Applications
+    ~/Applications/oui-spy-recon/ouispy_mesh
+
+The first launch adds **OUI SPY** to your desktop's apps. Keep that folder where you can write to
+it, with nothing else in it: the app updates itself by putting the new version in its place.
+
+<details>
+<summary><b>Linux: what it uses</b></summary>
+
+The app runs without any of these, and says which one a feature is missing.
+
+| For | Install (Debian, Ubuntu) | Then |
+|---|---|---|
+| A board over Bluetooth | `bluez` | the bluetooth service running |
+| A board on USB | | `sudo usermod -aG dialout $USER` (the `uucp` group on Arch), then sign out and in again |
+| Logins kept (WiGLE, Home Assistant, the MCP keys) | a keyring: `gnome-keyring`, or KWallet on KDE | unlocked when you sign in |
+| This computer's location | `geoclue-2.0` (`geoclue2` on Fedora, `geoclue` on Arch) | on GNOME, Location Services on |
+| Voice in Talk, heard here and from your microphone | there on a desktop (`pipewire-bin`, `pulseaudio-utils` or `alsa-utils`) | |
+
+With no keyring a login lasts until the app quits, and is never written to a file instead. A
+laptop's location comes from the Wi-Fi networks around it, looked up online by GeoClue (on
+Ubuntu 24.04 that needs a lookup service set in `/etc/geoclue/geoclue.conf`); a Recon's own GPS
+needs no network.
+
+Settings, devices, detections and the wardrive are kept in
+`~/.local/share/com.colonelpanic.ouispy.ouispy_mesh/`, exports go to `~/Downloads/OUI-SPY Recon/`,
+and logins stay in the keyring.
+
+</details>
 
 ## Updates
 
@@ -620,7 +655,8 @@ each release key built in. Before the app installs anything it checks:
 A release that fails any check is refused. A change to a release or a file on GitHub cannot reach
 your device without the release key. On Android the APK must also be signed with the app's own
 signing key, or Android refuses it. On the Mac the new app must also pass codesign's check that its
-bundle is intact.
+bundle is intact. On Linux the app puts the new version in place of its own folder, and only when
+that folder holds the app and nothing else.
 
 Update checks and downloads go over HTTPS to GitHub's own servers only. No account, token or
 device details are sent with them.
