@@ -41,10 +41,11 @@
 - **Detections.** The surveillance gear around you, first: license plate readers, police body cameras, dash cams and Tasers (Axon, Motorola Solutions, WatchGuard, Digital Ally), recording smart glasses and other wearable cameras, security cameras (Avigilon, Axis, Hanwha Vision, Verkada, Ring), and drones (DJI, Parrot, Skydio, and any drone broadcasting Remote ID). Then trackers: AirTag and Find My, SmartTag, Tile, Chipolo, Pebblebee. The library holds 48 signature sets, each matched by what the gear broadcasts in public and named by what it is. Gear known only by its Wi-Fi (plate readers, Axis, Hanwha Vision, Verkada, WatchGuard, Digital Ally) takes a Recon. Flag any other device yourself, and get alerts.
 - **Drones.** Remote ID over Bluetooth and Wi-Fi (on an OUI SPY, while it runs Sky Spy): the drone and its pilot live on the map, its path as it flies, where you were when you detected it and how far away it was, and an FAA lookup.
 - **Map.** Detections, drones, your boards and your track on one map, with tools to drop a pin, draw an area that alerts when something enters it, measure, follow a drone, a node or yourself, and save the map for offline use.
-- **Wardriving.** Log the Wi-Fi networks and Bluetooth devices you pass, with GPS (your phone's, or a Recon's own), session by session, on its own map.
+- **Wardriving.** Log the Wi-Fi networks and Bluetooth devices you pass, with GPS (your phone's, or a Recon's own), session by session, on its own map. Watch the Wi-Fi probe requests around you as they come in.
 - **Device pages.** Name a device, group it, keep notes, watch it, mute its alerts, hunt it and export it. A drone's page also tags it friendly, neutral, suspicious or hostile, shows it on the map and follows it.
 - **Triangulation.** Three boards placed on the map that hear the same device put it on the map.
-- **The mesh.** Run several boards on a long-range mesh and see the whole fleet from one phone. Remote nodes (Detector, Sky-Spy, Wardriver) install and join it straight from the web flasher, and firmware updates travel over the mesh too.
+- **The mesh.** Run several boards on a long-range mesh and see the whole fleet from one phone. Remote nodes (Detector, Sky-Spy, Wardriver) install and join it straight from the web flasher, and firmware updates travel over the mesh too. A node with no GPS rides with your Recon, or with your phone, and goes on the map where it goes.
+- **Talk and chat.** A walkie-talkie for the fleet over the mesh, from the Recon's own button and microphone or the app's microphone (wideband from the app), and conversations of text, pictures and voice messages: the fleet's room, a direct message, or a group, each direct message and group sealed under a key of its own. Give any conversation a photo from your phone or computer.
 - **Home Assistant.** What your boards detect, as Home Assistant entities its automations act on: an event for each detection, drone and FPV find, and sensors for an alert, a tracker, a drone or FPV video nearby. It goes over MQTT with Home Assistant's discovery, from the phone or the computer, and is off until you switch it on. Positions go only if you allow them, and the wardrive never goes.
 - **Firmware.** The app carries the firmware for your OUI SPY boards and updates them over Bluetooth, USB or the mesh. A new board's first install is done with the web flasher.
 - **On the desktop.** The same app on macOS and Linux.
@@ -53,7 +54,7 @@
 
 Every screen below is the app itself, drawn with made-up data: a park in Denver, made-up devices with made-up addresses, made-up boards. The numbers on each screen match its key.
 
-**Contents:** [Linking a board](#linking) &middot; [The live feed](#feed) &middot; [Detections: surveillance gear and drones](#detections) &middot; [Flag any device as a detection](#flag) &middot; [Alerts for a specific device](#alerts-for-a-specific-device) &middot; [The map](#map) &middot; [Drones](#drones) &middot; [Wardriving](#wardrive) &middot; [Hunting a device](#hunt) &middot; [FPV video (Recon)](#fpv) &middot; [The mesh and your fleet](#mesh) &middot; [Firmware](#firmware) &middot; [Settings, exports and updates](#settings) &middot; [With an OUI SPY](#ouispy)
+**Contents:** [Linking a board](#linking) &middot; [The live feed](#feed) &middot; [Detections: surveillance gear and drones](#detections) &middot; [Flag any device as a detection](#flag) &middot; [Alerts for a specific device](#alerts-for-a-specific-device) &middot; [The map](#map) &middot; [Drones](#drones) &middot; [Wardriving](#wardrive) &middot; [Hunting a device](#hunt) &middot; [FPV video (Recon)](#fpv) &middot; [The mesh and your fleet](#mesh) &middot; [Talk and chat](#talk) &middot; [Firmware](#firmware) &middot; [Settings, exports and updates](#settings) &middot; [With an OUI SPY](#ouispy)
 
 <a id="linking"></a>
 
@@ -327,6 +328,16 @@ Devices > Wardrive with a wardrive running on your walk: every device it heard a
 <table><tr><td width="340" valign="top"><ol><li><b>Session dots</b>: Each dot is a device the wardrive heard, placed where it was heard loudest: Wi-Fi networks in the colour of their security, Bluetooth in blue, 802.15.4 in lime.</li><li><b>Watched device</b>: A device your own watch rule flags, ringed red with its name.</li><li><b>Smart glasses</b>: A detection, ringed red where the wardrive heard it.</li><li><b>Detection location</b>: Where the wardrive heard the drone, with the range to the drone itself.</li><li><b>Who is wardriving</b>: This Recon, with its wardriver&#x27;s ON or OFF switch, and every node on the mesh that wardrives; tap for each one&#x27;s count.</li><li><b>Map buttons</b>: Names on the map, the detections on or off, the track (session, all or off), and lock on you.</li><li><b>Recording time</b>: How long this wardrive has run and how many devices it found; pause it, or stop it to save it (in Auto, the next sighting starts a new one).</li></ol></td></tr></table>
 <br clear="left">
 
+#### Probe requests, live
+
+The gear on the wardrive map opens **Wardrive settings**, and **Watch probe requests live** lists every Wi-Fi probe request heard since the app opened, newest first, never cut:
+
+- **The device.** Its address whole, RANDOM for a random one, its maker from the offline table (or that a random address hides it), your name for it, and a detector's match. A tap opens its page.
+- **What it asked for.** The network it named, or ANY NETWORK for a wildcard ask.
+- **Its signal, band and channel**, and when it was heard.
+
+Show all of them, only those naming a network, or only the wildcard asks. Scrolled down, the list holds still and counts what is new above it. An OUI SPY hears probe requests on its own radio while no capture runs; a Recon's second radio passes them on while it surveys Wi-Fi.
+
 <a id="hunt"></a>
 
 ### Hunting a device
@@ -356,6 +367,8 @@ The spin sweep done: the bearing of the strongest signal, how far to turn, and, 
 <img src="img/walkthrough/11-spin-sweep.png" width="300" align="left" alt="Fox hunt: the bearing">
 <table><tr><td width="340" valign="top"><ol><li><b>Signal by heading</b>: The signal at each heading of the turn; the amber line marks the best.</li><li><b>Bearing and turn</b>: The bearing (true once the Recon has north from a short straight walk with GPS; until then, from the way you faced at the start), how far to turn to face it, and the lobe&#x27;s width.</li><li><b>Sweep again</b>: Sweep again from here, or from a spot to the side for a fix.</li><li><b>Where they cross</b>: Two or more sweeps from different spots, with north known: about how far away the target is from you, and its bearing.</li><li><b>Bearing lines</b>: Each sweep&#x27;s line on the map from where it was taken (sweeps with a GPS fix and a lobe that is not WEAK; the last 8, for 30 minutes); the green ring is where they cross.</li></ol></td></tr></table>
 <br clear="left">
+
+Each sweep's line goes on the hunt map from where you stood. Move well to the side (a third of the distance or more) and sweep again: where the lines cross is the device's estimated spot, with its distance, bearing and how far off it may be.
 
 <a id="fpv"></a>
 
@@ -464,6 +477,47 @@ Triangulation on: the Axon body camera placed at its fix from the three OUI SPY 
 <img src="img/walkthrough/12-triangulation.png" width="300" align="left" alt="Triangulation">
 <table><tr><td width="340" valign="top"><ol><li><b>Triangulation on</b>: Places a device at its fix from three or more nodes that hear it.</li><li><b>Fix and error</b>: The device at its fix and how far off it may be: green when the fix is good, amber when rough.</li><li><b>OUI SPY 1</b>: One of the three nodes that hear it: the dashed line from it to the fix is coloured by its signal.</li><li><b>OUI SPY 2</b>: The second node that hears it; red rings pulse out as it detects.</li><li><b>OUI SPY 3</b>: The third: a fix needs three nodes placed on the map hearing it.</li><li><b>Mesh links</b>: The radio links between the nodes, each coloured by its signal; a link long enough on screen is labelled with its signal and length.</li><li><b>Home Recon</b>: The Recon, the home of the mesh: every node reports to it.</li></ol></td></tr></table>
 <br clear="left">
+
+#### Riding with a board
+
+A node with no GPS of its own can ride with a Recon, or with an OUI SPY on the Blue firmware. On the node's page, **Ride with** that board, and the node is placed by that board's GPS: on its map, across the mesh and in the app, with or without a phone. On older firmware, **Carry with** your phone instead, and the phone's GPS places it; several nodes can ride along at once.
+
+<a id="talk"></a>
+
+### Talk and chat
+
+Your boards carry voice and messages over the same mesh, with no router, no internet and no phone network.
+
+#### Push to talk
+
+**Talk** is a walkie-talkie for the fleet. Hold to talk on the Recon (its button and microphone) or in the app (your phone's or your computer's microphone), and the fleet hears it: a Recon on its speaker, the app on yours. One talks at a time, and everyone sees who has the floor.
+
+- **Wideband from the app.** The app's microphone goes as Opus at 16 kHz to a board whose firmware came with the app 0.2.272 or later, and as 8 kHz voice to an older one. A Recon's own microphone sends 8 kHz voice, which the app plays at 16 kHz.
+- **Update every app.** An app before 0.2.272 plays nothing of the wideband voice: it shows who is talking, and stays silent.
+
+#### Talk's channel
+
+Talk uses the mesh's channel. A Recon can move its Talk to a channel of its own (**Talk > Channel**), carried by its second radio, to keep voice off the mesh's traffic. An OUI SPY has one radio, so it always talks on the mesh's channel.
+
+- **Keep Talk on Mesh channel** to talk with OUI SPY boards, or with an app connected to one. A Recon on a channel of its own and a board on the mesh's channel hear each other only in pieces, if at all.
+- **Recons on the same channel of their own** hear each other.
+- **The app hears what its board hears.** To hear one board's voice in the app on another, both boards must be on the same channel.
+
+#### Conversations
+
+**Talk > Chat** holds text, pictures and voice messages, in conversations:
+
+- **The fleet's room.** Every board in the fleet, sealed under the fleet key, which every board in the fleet has.
+- **A direct message** with one node, or **a group** of up to 16 with its own name, icon, colour and members. Add or take out members, or leave.
+- **Private.** A direct message or a group is sealed under a key of its own (AES-256-GCM), made on the boards and never in the app. A group gets a new key whenever its members change, so someone taken out cannot read what follows. Compare a direct message's safety code with the other person: the same numbers on both mean no other board stands between you.
+- **Disappearing messages.** A timer, from 30 seconds to a week, deletes messages on the members' devices and boards.
+- **Pictures**, made small for the mesh: about ten seconds on the air.
+- **Voice messages.** In a direct message or a group, with nothing typed, hold the send button to talk. The over goes sealed under the conversation's key, plays for its members, and stays in the thread as a voice message.
+- A long press on a conversation in the list deletes it here, or leaves a group.
+
+#### A conversation's photo
+
+Any photo on your phone or computer can stand for a conversation. On its info page, **Choose a photo** (or **Take a photo** on a phone), then move and zoom it under the circle. A group's photo goes to its members, sealed under the group's key, as a small picture of a few KB; a direct message's stays on your device, as the name you give it does. **Remove photo** goes back to the icon. An app before 0.2.273 shows a group's photo as a picture in the thread.
 
 ### Firmware
 
@@ -586,6 +640,7 @@ The app works with both.
 | Hunting a device (FIND IT) | yes | yes, plus the spin sweep |
 | Long-range mesh, fleet view, firmware over the mesh | yes | yes, the mesh's home |
 | Triangulation, with three boards placed on the map | yes | yes |
+| Talk and chat over the mesh | yes, through the app, on the mesh's channel | yes, also from its own button and microphone; on the mesh's channel or one of its own |
 | 5.8 GHz FPV video | | yes |
 | Grove sensors | | yes |
 | Its own screen, card, GPS, motion sensor, microphone | | yes |

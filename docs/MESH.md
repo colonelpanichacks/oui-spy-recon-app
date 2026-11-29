@@ -52,6 +52,7 @@ An OUI SPY has no screen, so the app sets up its mesh.
 6. **Check it.** The **Fleet** tab lists your home with a **Home** tag and the other nodes ("&lt;n&gt; of &lt;m&gt; online"). **Fleet > Mesh** says it is **encrypted with the fleet key**.
 7. **Name it.** **Fleet >** tap the node **> Rename**. The name goes to the node too.
 8. **Give it a place** (for maps and triangulation): node page **> Actions > Place here with phone GPS**. While your phone stays linked to an OUI SPY, the OUI SPY also takes the phone's GPS and shares its position on the mesh.
+9. **Take it along** (a node with no GPS that travels with you): node page **> Actions > Ride with the Recon**. The Recon, or an OUI SPY on the Blue firmware that has your phone's GPS, then places it where it is, on its own map, on the mesh and in the app, with or without your phone. Up to 8 ride with one board. With older firmware on the board, **Carry with this phone** does it from the phone while the app runs, for as many nodes as you like.
 
 ### A Recon
 
@@ -67,7 +68,7 @@ From a phone linked to the fleet's home (from a remote, these commands act from 
   - **Re-channel to &lt;n&gt;** moves the whole fleet: the home tells every remote, then moves.
 - **One node:** **Fleet >** tap it.
   - Rename, colour, **On a detection** (buzzer, alert LED), Identify, **Beep three times**, Locate, Read status.
-  - **Filters on the node**, **Install a filter preset**, Firmware, **Place here with phone GPS**, **Carry with this phone**, **Clear this node's detections**, Reboot.
+  - **Filters on the node**, **Install a filter preset**, Firmware, **Place here with phone GPS**, **Ride with the Recon** (or **Carry with this phone** when the board on your phone has older firmware), **Clear this node's detections**, Reboot.
   - **Security**: **Report lost**, **Wipe**, and **Forget** once the node is offline.
 - **Watch for a device everywhere:** **Devices > Detect > Signatures > Install on nodes** adds your watch list to the nodes you tick (the online detectors, OUI SPYs and Recons come ticked), one node after another. A Recon or an OUI SPY takes them while its Detector runs (**Fleet > Board > Switch mode > Detector**).
 - **Firmware over the mesh:** **Fleet > Firmware > Built in > OUI SPY (Unified Blue)**, tick the OUI SPY nodes, and install. Each one checks the image against its SHA-256 before it boots it.
