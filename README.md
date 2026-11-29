@@ -665,18 +665,24 @@ The newest version is on the [Releases](https://github.com/colonelpanichacks/oui
 | Android 9 and newer | `oui-spy-recon-<version>.apk` |
 | macOS | `oui-spy-recon-<version>-macos.zip` |
 | Linux, 64-bit PC (x86-64) | `oui-spy-recon-<version>-linux-x64.tar.gz` |
+| Linux, 64-bit ARM (Raspberry Pi 5 or 4, ARM laptops) | `oui-spy-recon-<version>-linux-arm64.tar.gz` |
 
 **Android.** Open the APK on the phone and allow the install when Android asks.
 
 **macOS.** Unzip it and move `OUI SPY.app` to Applications. The first time you open it, macOS asks
 you to confirm: open System Settings, Privacy & Security, and choose Open Anyway.
 
-**Linux.** For a 64-bit PC with glibc 2.38 or newer: Ubuntu 24.04, Linux Mint 22, Debian 13,
-Fedora 39, Arch, or newer. Unpack it into a folder of its own, and run `ouispy_mesh` from it:
+**Linux.** For a 64-bit PC (`x64`) or a 64-bit ARM computer (`arm64`: a Raspberry Pi 5 or 4 on
+64-bit Raspberry Pi OS, an ARM laptop) with glibc 2.38 or newer: Ubuntu 24.04, Linux Mint 22,
+Debian 13, Raspberry Pi OS 13 (trixie), Fedora 39, Arch, or newer. Unpack the one for your
+computer (`uname -m` says `x86_64` or `aarch64`) into a folder of its own, and run `ouispy_mesh`
+from it:
 
     mkdir -p ~/Applications
     tar -xzf oui-spy-recon-<version>-linux-x64.tar.gz -C ~/Applications
     ~/Applications/oui-spy-recon/ouispy_mesh
+
+(`linux-arm64` in place of `linux-x64` on an ARM computer.)
 
 The first launch adds **OUI SPY** to your desktop's apps. Keep that folder where you can write to
 it, with nothing else in it: the app updates itself by putting the new version in its place.
@@ -693,15 +699,16 @@ The app runs without any of these, and says which one a feature is missing.
 | Logins kept (WiGLE, Home Assistant, the MCP keys) | a keyring: `gnome-keyring`, or KWallet on KDE | unlocked when you sign in |
 | This computer's location | `geoclue-2.0` (`geoclue2` on Fedora, `geoclue` on Arch) | on GNOME, Location Services on |
 | Voice in Talk, heard here and from your microphone | there on a desktop (`pipewire-bin`, `pulseaudio-utils` or `alsa-utils`) | |
+| Emoji in chat, in colour | `fonts-noto-color-emoji` (there on Ubuntu's desktop) | |
 
 With no keyring a login lasts until the app quits, and is never written to a file instead. A
 laptop's location comes from the Wi-Fi networks around it, looked up online by GeoClue (on
 Ubuntu 24.04 that needs a lookup service set in `/etc/geoclue/geoclue.conf`); a Recon's own GPS
 needs no network.
 
-Settings, devices, detections and the wardrive are kept in
-`~/.local/share/com.colonelpanic.ouispy.ouispy_mesh/`, exports go to `~/Downloads/OUI-SPY Recon/`,
-and logins stay in the keyring.
+Settings, devices, detections, the wardrive, and Talk's messages, pictures and voice are kept in
+`~/.local/share/com.colonelpanic.ouispy.ouispy_mesh/`, yours alone; exports go to
+`~/Downloads/OUI-SPY Recon/`, and logins stay in the keyring.
 
 </details>
 
