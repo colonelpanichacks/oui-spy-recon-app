@@ -22,16 +22,16 @@ ESP32-S3, 8 MB flash) over USB.
 
 All paths in the page and the manifest are relative, so the folder works under any URL.
 
-## Parts (build Nov 28 2026)
+## Parts (build Nov 29 2026)
 
 | Offset | File | Bytes | sha256 |
 |---|---|---|---|
 | `0x0` | `bootloader.bin` | 15,104 | `1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343` |
 | `0x8000` | `partitions.bin` | 3,072 | `1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c` |
 | `0xe000` | `boot_app0.bin` | 8,192 | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
-| `0x10000` | `ouispyblue.bin` | 1,721,408 | `25b7e52f25b8512acd19354b6858b1ef2b88c4e702c4ab496479139f426241e0` |
+| `0x10000` | `ouispyblue.bin` | 1,742,528 | `b32d1c766ee6b934db0a04c2fc1b820671cb6200a150b1144fccef5436dac93e` |
 
-The firmware is build `Nov 28 2026 22:58:15`. The remote nodes write the same first three
+The firmware is build `Nov 29 2026 04:35:11`. The remote nodes write the same first three
 parts, then their own image at `0x10000`:
 
 | Node | File | Build | Bytes | sha256 |
