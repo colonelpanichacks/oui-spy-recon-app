@@ -40,7 +40,7 @@
 - **Live feed.** What your boards catch and, while a board wardrives, every Bluetooth device and Wi-Fi network it hears, with its signal, maker and when it was last heard. Makers come from IEEE's whole registry, the small blocks too, and the Bluetooth SIG's lists, built into the app; Settings updates them with a tap.
 - **Detections.** The surveillance gear around you, first: license plate readers, police body cameras, dash cams and Tasers (Axon, Motorola Solutions, WatchGuard, Digital Ally), recording smart glasses and other wearable cameras, security cameras (Avigilon, Axis, Hanwha Vision, Verkada, Ring), and drones (DJI, Parrot, Skydio, and any drone broadcasting Remote ID). Then trackers: AirTag and Find My, SmartTag, Tile, Chipolo, Pebblebee. The library holds 48 signature sets, each matched by what the gear broadcasts in public and named by what it is. Gear known only by its Wi-Fi (plate readers, Axis, Hanwha Vision, Verkada, WatchGuard, Digital Ally) takes a Recon. Flag any other device yourself, and get alerts.
 - **Drones.** Remote ID over Bluetooth and Wi-Fi (on an OUI SPY, while it runs Sky Spy): the drone and its pilot live on the map, its path as it flies, where you were when you detected it and how far away it was, and an FAA lookup.
-- **Map.** Detections, drones, your boards and your track on one map, with tools to drop a pin, draw an area that alerts when something enters it, measure, follow a drone, a node or yourself, and save the map for offline use. **Drive** turns the map so the way you go is up, with you low on it and the road ahead in view.
+- **Map.** Detections, drones, your boards and your track on one map, with tools to drop a pin, draw an area that alerts when something enters it, measure, follow a drone, a node or yourself, and save the map for offline use. **Drive** turns the map so the way you go is up, with you in the middle where the lock keeps you.
 - **Wardriving.** Log the Wi-Fi networks and Bluetooth devices you pass, with GPS (your phone's, or a Recon's own), session by session, on its own map. Watch the Wi-Fi probe requests around you as they come in.
 - **Device pages.** Name a device, group it, keep notes, watch it, mute its alerts, hunt it and export it. A drone's page also tags it friendly, neutral, suspicious or hostile, shows it on the map and follows it.
 - **Triangulation.** Three boards placed on the map that hear the same device put it on the map.
@@ -285,7 +285,7 @@ The rows of options along the top of the map, MORE opened: what the map shows, e
 
 #### Drive
 
-On the move, Drive turns the map so the way you go is up, with you low on it and the road ahead in view, as a car's map does.
+On the move, Drive turns the map so the way you go is up, as a car's map does, with you in the middle where the lock keeps you.
 
 - **On the MAP tab.** While the map is locked on you, the lock's line at the top reads Locked on, with **DRIVE** beside it. Tap DRIVE; the lock button in the bottom row then reads DRIVE too. Tap DRIVE again for north up, still locked on you. The lock button itself goes three steps: LOCK (on you, north up), DRIVE, then it lets go.
 - **On the wardrive map.** **Lock on me** in the bottom row goes the same three steps: LOCK, DRIVE, off.
