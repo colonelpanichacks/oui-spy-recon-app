@@ -29,9 +29,9 @@ All paths in the page and the manifest are relative, so the folder works under a
 | `0x0` | `bootloader.bin` | 15,104 | `1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343` |
 | `0x8000` | `partitions.bin` | 3,072 | `1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c` |
 | `0xe000` | `boot_app0.bin` | 8,192 | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
-| `0x10000` | `ouispyblue.bin` | 1,758,240 | `83af73aa034da8e9e0c28c9d518ac6816074bf67d7fd2a79da09ef2b4ce4c4ed` |
+| `0x10000` | `ouispyblue.bin` | 1,759,856 | `032f5576e7d9c97c4c6e003c0bef7874ed0cd881d4e0a8fe41f6d40d8affa876` |
 
-The firmware is build `Nov 30 2026 19:24:51`. The remote nodes write the same first three
+The firmware is build `Nov 30 2026 21:00:59`. The remote nodes write the same first three
 parts, then their own image at `0x10000`:
 
 | Node | File | Build | Bytes | sha256 |
