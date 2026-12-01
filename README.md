@@ -713,14 +713,15 @@ The newest version is on the [Releases](https://github.com/colonelpanichacks/oui
 | Platform | File |
 |---|---|
 | Android 9 and newer | `oui-spy-recon-<version>.apk` |
-| macOS | `oui-spy-recon-<version>-macos.zip` |
+| macOS 12 and newer, Apple Silicon or Intel | `oui-spy-recon-<version>-macos.zip` |
 | Linux, 64-bit PC (x86-64) | `oui-spy-recon-<version>-linux-x64.tar.gz` |
 | Linux, 64-bit ARM (Raspberry Pi 5 or 4, ARM laptops) | `oui-spy-recon-<version>-linux-arm64.tar.gz` |
 
 **Android.** Open the APK on the phone and allow the install when Android asks.
 
-**macOS.** Unzip it and move `OUI SPY.app` to Applications. The first time you open it, macOS asks
-you to confirm: open System Settings, Privacy & Security, and choose Open Anyway.
+**macOS.** One app for every Mac, Apple Silicon or Intel. Unzip it and move `OUI SPY.app` to
+Applications. The first time you open it, macOS asks you to confirm: open System Settings, Privacy &
+Security, and choose Open Anyway.
 
 **Linux.** For a 64-bit PC (`x64`) or a 64-bit ARM computer (`arm64`: a Raspberry Pi 5 or 4 on
 64-bit Raspberry Pi OS, an ARM laptop) with glibc 2.38 or newer: Ubuntu 24.04, Linux Mint 22,
