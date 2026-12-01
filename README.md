@@ -37,14 +37,15 @@
 
 ## Features
 
-- **Live feed.** What your boards catch and, while a board wardrives, every Bluetooth device and Wi-Fi network it hears, with its signal, maker and when it was last heard.
+- **Live feed.** What your boards catch and, while a board wardrives, every Bluetooth device and Wi-Fi network it hears, with its signal, maker and when it was last heard. Makers come from IEEE's whole registry, the small blocks too, and the Bluetooth SIG's lists, built into the app; Settings updates them with a tap.
 - **Detections.** The surveillance gear around you, first: license plate readers, police body cameras, dash cams and Tasers (Axon, Motorola Solutions, WatchGuard, Digital Ally), recording smart glasses and other wearable cameras, security cameras (Avigilon, Axis, Hanwha Vision, Verkada, Ring), and drones (DJI, Parrot, Skydio, and any drone broadcasting Remote ID). Then trackers: AirTag and Find My, SmartTag, Tile, Chipolo, Pebblebee. The library holds 48 signature sets, each matched by what the gear broadcasts in public and named by what it is. Gear known only by its Wi-Fi (plate readers, Axis, Hanwha Vision, Verkada, WatchGuard, Digital Ally) takes a Recon. Flag any other device yourself, and get alerts.
 - **Drones.** Remote ID over Bluetooth and Wi-Fi (on an OUI SPY, while it runs Sky Spy): the drone and its pilot live on the map, its path as it flies, where you were when you detected it and how far away it was, and an FAA lookup.
-- **Map.** Detections, drones, your boards and your track on one map, with tools to drop a pin, draw an area that alerts when something enters it, measure, follow a drone, a node or yourself, and save the map for offline use.
+- **Map.** Detections, drones, your boards and your track on one map, with tools to drop a pin, draw an area that alerts when something enters it, measure, follow a drone, a node or yourself, and save the map for offline use. **Drive** turns the map so the way you go is up, with you low on it and the road ahead in view.
 - **Wardriving.** Log the Wi-Fi networks and Bluetooth devices you pass, with GPS (your phone's, or a Recon's own), session by session, on its own map. Watch the Wi-Fi probe requests around you as they come in.
 - **Device pages.** Name a device, group it, keep notes, watch it, mute its alerts, hunt it and export it. A drone's page also tags it friendly, neutral, suspicious or hostile, shows it on the map and follows it.
 - **Triangulation.** Three boards placed on the map that hear the same device put it on the map.
-- **The mesh.** Run several boards on a long-range mesh and see the whole fleet from one phone. Remote nodes (Detector, Sky-Spy, Wardriver) install and join it straight from the web flasher, and firmware updates travel over the mesh too. A node with no GPS rides with your Recon, or with your phone, and goes on the map where it goes.
+- **The mesh.** Run several boards on a long-range mesh and see the whole fleet from one phone. Remote nodes (Detector, Sky-Spy, Wardriver) install and join it straight from the web flasher, and firmware updates travel over the mesh too. A node with no GPS rides with your Recon, or with your phone, and goes on the map where it goes. Each node's page lists everything it detected.
+- **Mesh radar sensors.** Seeed's 60 GHz mmWave kit (MR60BHA2) as a node of the mesh: whether someone is there, their heart rate and breathing, how far they are, how many people and where each one is in its cone, and the room's light. Someone it catches is a detection like any other, alerted and on the map. Place it and aim it on the map, and its cone is drawn to scale: 120 degrees across, out to 6 m, heart and breathing inside 1.5 m.
 - **Talk and chat.** A walkie-talkie for the fleet over the mesh, from the Recon's own button and microphone or the app's microphone (wideband from the app), and conversations of text, pictures and voice messages: the fleet's room, a direct message, or a group, each direct message and group sealed under a key of its own. Give any conversation a photo from your phone or computer.
 - **Home Assistant.** What your boards detect, as Home Assistant entities its automations act on: an event for each detection, drone and FPV find, and sensors for an alert, a tracker, a drone or FPV video nearby. It goes over MQTT with Home Assistant's discovery, from the phone or the computer, and is off until you switch it on. Positions go only if you allow them, and the wardrive never goes.
 - **Firmware.** The app carries the firmware for your OUI SPY boards and your Recon, and updates them over Bluetooth, USB or the mesh. It checks your Recon each time it links and says when the Recon's firmware is older than its own. A new board's first install is done with the web flasher.
@@ -54,7 +55,7 @@
 
 Every screen below is the app itself, drawn with made-up data: a park in Denver, made-up devices with made-up addresses, made-up boards. The numbers on each screen match its key.
 
-**Contents:** [Linking a board](#linking) &middot; [The live feed](#feed) &middot; [Detections: surveillance gear and drones](#detections) &middot; [Flag any device as a detection](#flag) &middot; [Alerts for a specific device](#alerts-for-a-specific-device) &middot; [The map](#map) &middot; [Drones](#drones) &middot; [Wardriving](#wardrive) &middot; [Hunting a device](#hunt) &middot; [FPV video (Recon)](#fpv) &middot; [The mesh and your fleet](#mesh) &middot; [Talk and chat](#talk) &middot; [Firmware](#firmware) &middot; [Settings, exports and updates](#settings) &middot; [With an OUI SPY](#ouispy)
+**Contents:** [Linking a board](#linking) &middot; [The live feed](#feed) &middot; [Detections: surveillance gear and drones](#detections) &middot; [Flag any device as a detection](#flag) &middot; [Alerts for a specific device](#alerts-for-a-specific-device) &middot; [The map](#map) &middot; [Drones](#drones) &middot; [Wardriving](#wardrive) &middot; [Hunting a device](#hunt) &middot; [FPV video (Recon)](#fpv) &middot; [The mesh and your fleet](#mesh) &middot; [Mesh radar sensors](#radar) &middot; [Talk and chat](#talk) &middot; [Firmware](#firmware) &middot; [Settings, exports and updates](#settings) &middot; [With an OUI SPY](#ouispy)
 
 <a id="linking"></a>
 
@@ -85,6 +86,10 @@ Settings with the Recon linked over Bluetooth: each connection's switch and stat
 <img src="img/walkthrough/31-settings.png" width="300" align="left" alt="Settings: connections">
 <table><tr><td width="340" valign="top"><ol><li><b>Bluetooth link</b>: Live: the Recon over Bluetooth, and its node ID. Tap the row to pick another board.</li><li><b>Board on USB</b>: A board plugged into the phone; it runs beside the Bluetooth link.</li><li><b>Home dashboard</b>: The optional home dashboard; off here.</li><li><b>Recon GPS</b>: Where the Recon&#x27;s position comes from: this phone, its own GPS module, or automatic.</li><li><b>In use now</b>: What the Recon says it uses now.</li><li><b>Back</b>: Back to the tabs.</li></ol></td></tr></table>
 <br clear="left">
+
+#### Boards on USB, on a computer
+
+In the Mac and Linux apps, switch on **Board on USB** and Settings > Connections lists every board plugged in: each by its fleet name, what it runs and its MAC, and which one the app uses now. **Automatic** keeps the board in use, else takes a Recon first; tap a board to use that one instead, and the app remembers it. **Let go** frees the board's USB port for flashing or another program, and **Take back** links it again. A Recon's second port (its C5) and a mesh sensor node are listed greyed: the app never writes to them.
 
 <a id="feed"></a>
 
@@ -278,6 +283,15 @@ The rows of options along the top of the map, MORE opened: what the map shows, e
 <table><tr><td width="340" valign="top"><ol><li><b>Wardrive dots</b>: Every device the wardrive placed: off, this session, or every wardrive.</li><li><b>Drive tracks</b>: The path you walked or drove: this session, every drive, or none.</li><li><b>Drones on map</b>: Off, the drones heard in the last 5 minutes with their pilots and paths, or every drone in the Drones tab&#x27;s time window (history).</li><li><b>FPV finds</b>: Analog video transmitters the FPV receiver found, pinned where you heard them.</li><li><b>Detections on or off</b>: The detected and watched devices the wardrive placed, on or off whatever else is shown.</li><li><b>More options</b>: Opens a second row of options; tap again to close it.</li><li><b>Second row</b>: Marks, the mesh&#x27;s nodes, the links between them, triangulation, and the map layer.</li><li><b>Locked on you</b>: The map follows what it is locked on; the cross lets go.</li></ol></td></tr></table>
 <br clear="left">
 
+#### Drive
+
+On the move, Drive turns the map so the way you go is up, with you low on it and the road ahead in view, as a car's map does.
+
+- **On the MAP tab.** While the map is locked on you, the lock's line at the top reads Locked on, with **DRIVE** beside it. Tap DRIVE; the lock button in the bottom row then reads DRIVE too. Tap DRIVE again for north up, still locked on you. The lock button itself goes three steps: LOCK (on you, north up), DRIVE, then it lets go.
+- **On the wardrive map.** **Lock on me** in the bottom row goes the same three steps: LOCK, DRIVE, off.
+- **How it turns.** By your GPS course, smoothly and the short way round, once you go faster than a walk. Stopped at a light it keeps its last turn. While driving, the map doesn't turn by hand; a pinch still zooms about you.
+- One setting for both maps, kept until you turn it off.
+
 #### The detection map
 
 Devices > Detect > Map: every detection where it was heard (on your walk, at a fix, or as a count on the node that heard it), and how many have no position yet.
@@ -440,6 +454,14 @@ Further down: rebooting it, clearing what it detected, and its status as it last
 <table><tr><td width="340" valign="top"><ol><li><b>Reboot</b>: Restarts it; it drops off the mesh for a few seconds.</li><li><b>Clear detections</b>: Deletes what this node detected from this phone: from the feed, the alerts and the map (drones it reported stay).</li><li><b>Firmware build</b>: The build it runs.</li><li><b>Mesh channel</b>: The channel it is on: the home&#x27;s.</li><li><b>Link to home</b>: How loud the home hears it.</li><li><b>Fleet key</b>: Its fleet key is set: the mesh is encrypted with it (only its fingerprint shows).</li></ol></td></tr></table>
 <br clear="left">
 
+#### Everything a node detected
+
+A node's page in **Fleet** lists what that node detected, newest three first, and **Everything it detected** opens the whole list. On the **MAP**, a node's card has the same list (**Detections**).
+
+- **Each row:** what it is, its MAC and maker, why it matched, the signal this node heard it at, and when this node first and last heard it and how many times.
+- **A long list** gets a search box and filters by radio and kind.
+- **A tap** opens the device's page (a drone's page, or an FPV channel).
+
 #### Install a preset
 
 A preset installed on a node from the phone: the Recon relays it over the mesh, and the node adds its signatures to its filters (a node takes a preset only while its Detector runs).
@@ -483,6 +505,19 @@ Triangulation on: the Axon body camera placed at its fix from the three OUI SPY 
 #### Riding with a board
 
 A node with no GPS of its own can ride with a Recon, or with an OUI SPY on the Blue firmware. On the node's page, **Ride with** that board, and the node is placed by that board's GPS: on its map, across the mesh and in the app, with or without a phone. On older firmware, **Carry with** your phone instead, and the phone's GPS places it; several nodes can ride along at once.
+
+<a id="radar"></a>
+
+### Mesh radar sensors
+
+Seeed's **XIAO 60 GHz mmWave kit (MR60BHA2)**, its radar, light sensor and LED on a XIAO ESP32-C6, joins your fleet as a mesh sensor node: always a remote, on the fleet's key and channel, and updated over the mesh like any node. A person has no radio, so the radar is how they show up.
+
+- **Sensors > MESH.** A card for each radar: someone there or nobody, heart rate, breathing, distance, how many people and the light, each with its last minutes, and its cone from above with each person in it. The card opens the radar's own page: all of that bigger, each person numbered in the cone (how far, which side, whether they move), its place on the map, and the people it caught.
+- **Someone it catches is a detection.** Someone coming into an empty room after five minutes or more is a new detection, kept, alerted and mapped like any device, on the same five minutes any device needs to go quiet before it counts as new. Their row shows what the radar read (heart rate, breathing, how far, the light) in place of an address and a maker, and opens the radar's page. Nothing offers to hunt, find, watch or calibrate a person.
+- **Place it, then aim it.** On the radar's page (or its node's page in **Fleet**, or **Move** on its card on the **MAP**), **Place on the map** opens a map with a cross in the middle. Drag the map until the cross is where the radar stands (or tap the spot, or **Where I am**), then **Place here**. Then aim it: put a finger anywhere on the map and drag, and the cone swings round to it. Point it the way the radar's face looks, fine-tune it 5 degrees at a time, and **Save**. A tap inside a cone on the MAP opens its card, to move or aim it again.
+- **Its cone, to scale.** The cone is drawn where the radar stands, as wide and as far as the radar says it sees: 120 degrees across, out to 6 m, with the arc inside 1.5 m where it reads heart and breathing in pink. Dashed, its whole circle, until it is aimed. The people it tracks are purple dots in it, and someone it caught is a purple Bigfoot where they are, their pulse beside them. Bigfoot is also an icon you can give any node.
+- **Its LED.** Purple while someone is there, dim blue while it hears any node of its fleet, slow amber while it hears none.
+- **In Home Assistant.** With the Home Assistant connector on (kind **Mesh sensors**), each radar is a device of its own: presence, heart rate, breathing rate, distance, people and light.
 
 <a id="talk"></a>
 
@@ -587,6 +622,14 @@ Export (the last chip over the Feed): detections as CSV, JSON, KML or KMZ for Go
 <img src="img/walkthrough/20-export.png" width="300" align="left" alt="Export">
 <table><tr><td width="340" valign="top"><ol><li><b>Detections CSV</b>: Every detection kept; if the list is narrowed by a search, a node or a radio, only those.</li><li><b>KML and KMZ</b>: A placemark per detection, where it was made (one with no known place is left out): Google Earth, ATAK.</li><li><b>Devices CSV</b>: One row per device the filters caught (drones too): first and last heard, hits, best signal and nodes. The wardrive&#x27;s networks and devices export from Wardrive.</li><li><b>Clear</b>: Deletes the stored detections (asks first).</li></ol></td></tr></table>
 <br clear="left">
+
+#### Settings: vendor table
+
+Every maker the app names comes from its vendor table: IEEE's whole MAC registry (the large blocks, and the medium and small ones whose makers otherwise read IEEE Registration Authority) and the Bluetooth SIG's company IDs and service names. It is built into the app and works offline.
+
+- **Settings > Vendor table** shows its date, how many makers it holds and where they came from.
+- **Update** fetches the newest lists only when you tap it, builds a fresh table on your phone or computer and uses it from then on. If a fetch fails, nothing changes and the page says why.
+- Each release of the app carries a table no more than a week old.
 
 #### Settings: updates
 
