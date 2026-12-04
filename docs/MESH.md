@@ -18,7 +18,8 @@ Your boards talk to each other directly over a long-range Wi-Fi link, with no ro
 - **Every node relays.** A message can hop through up to 4 other nodes on its way.
 - **Detections arrive.** The home acknowledges each one, and the sender keeps resending it for up to 30 seconds until it does.
 - **The fleet key** is one shared secret you type into every node. With it, every message is sealed, and commands are signed and can't be replayed. A node without the same key can't read your fleet. The app and the boards only ever show the key's fingerprint, never the key.
-- **Without a key** a board answers only harmless requests (status, identify, locate, reading its filters) and refuses everything that would change it.
+- **A new address each start.** A board sends on the mesh from a random Wi-Fi address it picks each time it starts, not the one it left the factory with. Its node id stays the same, and with a fleet key it travels sealed.
+- **No key, no mesh.** A board's mesh starts only once it has a fleet key, so nothing goes over the air in the clear. Until then it shows **NO KEY**; set one in the app (**Fleet > Board > Mesh > Fleet key**, which can also make a random one), on a Recon in **MESH > SECURITY > NEW KEY**, or on the web flasher.
 - **One fleet, many boards.** A Recon, OUI SPYs and the older OUI SPY detector nodes speak the same mesh and can share one fleet.
 
 The mesh is separate from your phone's own link to its board, which is Bluetooth or USB.
@@ -44,7 +45,7 @@ A **Detector**, **Sky-Spy** or **Wardriver** node needs no phone of its own. On 
 
 An OUI SPY has no screen, so the app sets up its mesh.
 
-1. **Link it.** **Settings > Connections > Board over Bluetooth**, pick **OUI-SPY &lt;id&gt;**, or use **Board on USB**. The first Bluetooth link asks for its 6-digit PIN: **123456** on a new board. Change it with `blepin <6 digits>` (not starting with 0) in the app's **Console** while the board is on USB.
+1. **Link it.** **Settings > Connections > Board over Bluetooth**, pick **OUI-SPY &lt;id&gt;** (with its name hidden, `blename off`, it shows that name only for 3 minutes after it powers up), or use **Board on USB**. The first Bluetooth link asks for its 6-digit PIN: **123456** on a new board. Change it with `blepin <6 digits>` (not starting with 0) in the app's **Console** while the board is on USB.
 2. **Open Fleet > Board.** The title reads **OUI-SPY · &lt;mode&gt;**, and the **Mesh** group sits under the board's card.
 3. **Mesh > Fleet key.** Type your fleet's key: 8 to 63 characters, no spaces, the same on every node. The row then reads **Set (fingerprint ...)**. Check it matches your other nodes' fingerprint.
 4. **Mesh > On the fleet's mesh.** Switch it on. The board restarts and joins as a remote, and the app links to it again by itself.
@@ -102,8 +103,8 @@ Video, capture files and logs stay on each board's own USB or Bluetooth link; th
 ## Limits
 
 - **One radio.** An OUI SPY has a single 2.4 GHz radio, shared in turns by Bluetooth scanning, Wi-Fi sniffing, the mesh and your phone's link.
-  - While a phone is linked, scanning gets 30% of the radio by default (`blescan` in the Console changes it).
-  - With no phone linked, scanning gets all of it.
+  - While a phone is linked, scanning gets 30% of the radio by default (`blescan` in the Console changes it). A Foxhunter hunt still gets fresh readings of every device, several times a second where few devices are around.
+  - With no phone linked, scanning gets all of it, except for the second or so after the board sends a chat message: then it scans only now and then, so the receipts get through.
 - **PCAP mode** keeps the mesh running. On an OUI SPY the capture and the mesh share one radio, so the mesh is slower while a capture runs.
 - **Sky Spy** listens on channel 6, so a fleet on channel 6 hears the most drones.
 - **Lost remotes.** A remote that hasn't heard its fleet for about 2 minutes searches channels 1 to 11 for it. It doesn't search while it is sniffing Wi-Fi or running a Wi-Fi access point.
