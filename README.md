@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Drones, trackers, cameras and the radios around you, on your phone and on a map.</b><br>
-  The app for your OUI SPY boards. Android, macOS and Linux.<br>
+  The app for your OUI SPY boards. Android, macOS and Linux, and iPhone as an untested beta.<br>
   No board yet? Get an OUI SPY at <a href="https://colonelpanic.tech/#products"><b>colonelpanic.tech</b></a>.
 </p>
 
@@ -29,7 +29,7 @@
 ## Get started
 
 1. **Get an OUI SPY.** The boards are at [colonelpanic.tech](https://colonelpanic.tech/#products).
-2. **Install the app.** Download it for your Android phone, your Mac or your Linux PC from [Releases](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/latest).
+2. **Install the app.** Download it for your Android phone, your iPhone ([an untested beta, installed with AltStore or SideStore](#iphone)), your Mac or your Linux PC from [Releases](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/latest).
 3. **Flash your OUI SPY.** Open the [OUI SPY web flasher](https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/) in Chrome or Edge on a computer and keep **OUI SPY for the app** picked. Plug the board in with a USB-C data cable, click **Connect**, pick its port, then install it. Later builds come from the app, over Bluetooth, USB or the mesh.
 4. **Connect.** Open the app, go to **Settings > Connections**, switch on **Board over Bluetooth** and tap it to pick your board. The first time, it asks for the board's PIN: **123456** on a new OUI SPY (change it with `blepin` in the app's Console while the board is on USB).
 5. **Keep it current.** New firmware for your board comes with the app: install it from the app's **Firmware** page. The app looks here for its own updates, and you install one from **Settings**.
@@ -51,6 +51,7 @@
 - **Home Assistant.** What your boards detect, as Home Assistant entities its automations act on: an event for each detection, drone and FPV find, and sensors for an alert, a tracker, a drone or FPV video nearby. It goes over MQTT with Home Assistant's discovery, from the phone or the computer, and is off until you switch it on. Positions go only if you allow them, and the wardrive never goes.
 - **Firmware.** The app carries the firmware for your OUI SPY boards and your Recon, and updates them over Bluetooth, USB or the mesh. It checks your Recon each time it links and says when the Recon's firmware is older than its own. A new board's first install is done with the web flasher.
 - **On the desktop.** The same app on macOS and Linux.
+- **On an iPhone, as an untested beta.** The same app, installed with AltStore or SideStore. Boards link over Bluetooth only: iOS lets no app reach a board on the iPhone's USB port.
 
 ## A tour of the app
 
@@ -715,11 +716,38 @@ The newest version is on the [Releases](https://github.com/colonelpanichacks/oui
 | Platform | File |
 |---|---|
 | Android 9 and newer | `oui-spy-recon-<version>.apk` |
+| iPhone (untested beta), iOS 15 and newer, installed with AltStore or SideStore | `oui-spy-recon-<version>.ipa` |
 | macOS 12 and newer, Apple Silicon or Intel | `oui-spy-recon-<version>-macos.zip` |
 | Linux, 64-bit PC (x86-64) | `oui-spy-recon-<version>-linux-x64.tar.gz` |
 | Linux, 64-bit ARM (Raspberry Pi 5 or 4, ARM laptops) | `oui-spy-recon-<version>-linux-arm64.tar.gz` |
 
 **Android.** Open the APK on the phone and allow the install when Android asks.
+
+<a id="iphone"></a>
+**iPhone (sideload, untested beta).** There is no App Store version: the iPhone app is an unsigned `.ipa` that
+[AltStore](https://altstore.io) or [SideStore](https://sidestore.io) signs with your own Apple ID
+as it installs it. A free Apple ID will do. Set up AltStore or SideStore first (each one's site
+says how), download the `.ipa` on the iPhone and open it in AltStore or SideStore. On iOS 16 and
+newer, switch on Developer Mode too (Settings, Privacy & Security) and restart when iOS asks.
+
+- **An untested beta.** So far the iPhone app has run only in Apple's iPhone simulator, never on
+  a real iPhone with a board, so the Bluetooth link to a board, TALK and the alerts may not work
+  yet.
+- **Refresh every 7 days.** With a free Apple ID the app runs 7 days from its install, then
+  will not open until AltStore or SideStore refreshes it. They refresh it by themselves while
+  they can (AltStore through AltServer on your computer, on the same Wi-Fi; SideStore on the
+  iPhone itself), and a refresh keeps everything the app holds. A paid Apple developer account
+  makes it a year.
+- **3 apps at most.** A free Apple ID signs 3 sideloaded apps at a time, AltStore or SideStore
+  itself among them.
+- **Boards over Bluetooth only.** iOS lets no app reach a board on the iPhone's USB port, so
+  Board on USB is greyed out. The Recon's FPV picture comes over USB: watch it on the Recon's own
+  screen, or in the Android, Mac or Linux app (FPV finds still come over Bluetooth).
+- **The iPhone's position while on screen.** iOS gives the app the iPhone's position only while
+  the app is on screen.
+- **Saved files** (wardrives, captures, exports) are in the Files app, under On My iPhone,
+  OUI-SPY Recon. Put a firmware `.bin` in its `firmware` folder and the app's Firmware page lists
+  it.
 
 **macOS.** One app for every Mac, Apple Silicon or Intel. Unzip it and move `OUI SPY.app` to
 Applications. The first time you open it, macOS asks you to confirm: open System Settings, Privacy &
@@ -768,7 +796,9 @@ Settings, devices, detections, the wardrive, and Talk's messages, pictures and v
 ## Updates
 
 Once it is installed, the app looks here for a newer release, at launch and from Settings, and
-installs it from Settings.
+installs it from Settings. An iPhone cannot install an app by itself: there **Get** opens the
+release's page, and AltStore or SideStore installs its `.ipa` over the app you have, keeping
+what it holds.
 
 Every release carries `release.json`, a manifest that names the release and every file in it with
 its size and SHA-256. It is signed with an Ed25519 release key, and the app has the public half of
@@ -782,7 +812,9 @@ A release that fails any check is refused. A change to a release or a file on Gi
 your device without the release key. On Android the APK must also be signed with the app's own
 signing key, or Android refuses it. On the Mac the new app must also pass codesign's check that its
 bundle is intact. On Linux the app puts the new version in place of its own folder, and only when
-that folder holds the app and nothing else.
+that folder holds the app and nothing else. On an iPhone the app checks the manifest and that it
+names the iPhone app before it opens the release's page; the `.ipa` itself is downloaded by you
+and installed by AltStore or SideStore, so check it against its SHA-256 in `release.json`.
 
 Update checks and downloads go over HTTPS to GitHub's own servers only. No account, token or
 device details are sent with them.
@@ -823,6 +855,7 @@ Thanks and a shout-out to:
 - **DeFlock Joplin**, for the wildcard probe-request detection research. [deflockjoplin.today](https://deflockjoplin.today) · [Bluesky](https://bsky.app/profile/deflockjoplin.bsky.social)
 - **Joe "The Mayor" Helle**, for help with the Android app. [X](https://x.com/joehelle) · [GitHub](https://github.com/dievus)
 - **Konrad Iturbe** (KonradIT), for the C5VRX link mode the Recon's FPV video runs on. [konraditurbe.dev](https://konraditurbe.dev) · [Bluesky](https://bsky.app/profile/konraditurbe.dev) · [GitHub](https://github.com/KonradIT)
+- **Hard Hat Brigade**, the hard hat hackers of DEF CON. [hardhat.rocks](https://hardhat.rocks) · [X](https://x.com/hardhatbrigade) · [GitHub](https://github.com/HardHatBrigade)
 
 Shout-outs to **the wrew** ([Mastodon](https://masto.hackers.town/@Wrewdison) · [wrewtopia.com](https://wrewtopia.com)), **dz_az**, **h4d35x0** ([GitHub](https://github.com/h4d35x0) · [h4d35x0.com](https://h4d35x0.com)) and **Luke Switzer** ([GitHub](https://github.com/lukeswitz) · [rootdowndigital.com](https://rootdowndigital.com)).
 
