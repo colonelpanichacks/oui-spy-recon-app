@@ -39,7 +39,7 @@
 
 - **Live feed.** What your boards catch and, while a board wardrives, every Bluetooth device and Wi-Fi network it hears, with its signal, maker and when it was last heard. Makers come from IEEE's whole registry, the small blocks too, and the Bluetooth SIG's lists, built into the app; Settings updates them with a tap.
 - **Detections.** The surveillance gear around you, first: license plate readers, police body cameras, dash cams and Tasers (Axon, Motorola Solutions, WatchGuard, Digital Ally), recording smart glasses and other wearable cameras, security cameras (Avigilon, Axis, Hanwha Vision, Verkada, Ring), and drones (DJI, Parrot, Skydio, and any drone broadcasting Remote ID). Then trackers: AirTag and Find My, SmartTag, Tile, Chipolo, Pebblebee. The library holds 48 signature sets, each matched by what the gear broadcasts in public and named by what it is. Gear known only by its Wi-Fi (plate readers, Axis, Hanwha Vision, Verkada, WatchGuard, Digital Ally) takes a Recon. Flag any other device yourself, and get alerts.
-- **Drones.** Remote ID over Bluetooth and Wi-Fi (on an OUI SPY, while it runs Sky Spy): the drone and its pilot live on the map, its path as it flies, where you were when you detected it and how far away it was, and an FAA lookup.
+- **Drones.** Remote ID over Bluetooth and Wi-Fi (on an OUI SPY, while it runs Sky Spy): the drone and its pilot live on the map with every fix as it comes, its path as it flies (solid, dotted over any gap in what was heard; its pilot's dashed), where you were when you detected it and how far away it was, the street address under it or at its pilot when you ask, and an FAA lookup.
 - **Map.** Detections, drones, your boards and your track on one map, with tools to drop a pin, draw an area that alerts when something enters it, measure, follow a drone, a node or yourself, and save the map for offline use. **Drive** turns the map so the way you go is up, with you in the middle where the lock keeps you.
 - **Wardriving.** Log the Wi-Fi networks and Bluetooth devices you pass, with GPS (your phone's, or a Recon's own), session by session, on its own map, with the miles each wardrive drove and all of them together. Watch the Wi-Fi probe requests around you as they come in.
 - **Device pages.** Name a device, group it, keep notes, watch it, mute its alerts, hunt it and export it. A drone's page also tags it friendly, neutral, suspicious or hostile, shows it on the map and follows it.
@@ -307,7 +307,7 @@ Devices > Detect > Map: every detection where it was heard (on your walk, at a f
 
 ### Drones
 
-Drones broadcasting Remote ID, live: the drone, its pilot, its path, the spot you detected it from with the range to it, and an FAA lookup by serial.
+Drones broadcasting Remote ID, live: the drone, its pilot, their paths (the drone's solid, dotted over any gap in what was heard; its pilot's dashed), the spot you detected it from with the range to it, and an FAA lookup by serial. **LOOK UP ADDRESS** on a drone's card and its page gives the street address under the drone or at its pilot, from OpenStreetMap, which gets that one position only when you tap it. An address found goes into the drone log and its exports.
 
 #### Drones
 
