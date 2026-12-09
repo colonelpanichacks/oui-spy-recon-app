@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Drones, trackers, cameras and the radios around you, on your phone and on a map.</b><br>
-  The app for your OUI SPY boards. Android, macOS and Linux, and iPhone as an untested beta.<br>
+  The app for your OUI SPY boards, the OUI SPY Recon and the Mesh Detect board. Android, macOS and Linux, and iPhone as an untested beta.<br>
   No board yet? Get an OUI SPY at <a href="https://colonelpanic.tech/#products"><b>colonelpanic.tech</b></a>.
 </p>
 
@@ -14,6 +14,8 @@
   <a href="https://colonelpanic.tech/#products"><b>Buy an OUI SPY</b></a>
   &nbsp;&middot;&nbsp;
   <a href="https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/"><b>Flash an OUI SPY</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#compatible-boards"><b>Compatible boards</b></a>
   &nbsp;&middot;&nbsp;
   <a href="#features"><b>Features</b></a>
   &nbsp;&middot;&nbsp;
@@ -34,6 +36,15 @@
 4. **Connect.** Open the app, go to **Settings > Connections**, switch on **Board over Bluetooth** and tap it to pick your board. The first time, it asks for the board's PIN: **123456** on a new OUI SPY (change it with `blepin` in the app's Console while the board is on USB).
 5. **Keep it current.** New firmware for your board comes with the app: install it from the app's **Firmware** page. The app looks here for its own updates, and you install one from **Settings**.
 6. **Grow a fleet (optional).** Boards you leave out on their own report to yours over the mesh: on the same flasher pick **Detector**, **Sky-Spy** or **Wardriver**, install it, and the page puts it on your fleet's mesh over the same cable. See [Remote nodes](#remote-nodes).
+
+## Compatible boards
+
+| Board | Firmware | Links to the app |
+|---|---|---|
+| **OUI SPY** | OUI SPY for the app, or a remote node: Detector, Sky-Spy or Wardriver. First install from the [OUI SPY web flasher](https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/), then from the app. | Bluetooth, USB, the mesh |
+| **Mesh Detect** ([the board](https://github.com/colonelpanichacks/mesh-detect)) | [Mesh Detect Recon](https://github.com/colonelpanichacks/mesh-detect-recon): every OUI SPY mode, drone Remote ID, the fleet's mesh and a Meshtastic link through its Heltec V3. First install from the [Mesh Detect Recon web flasher](https://colonelpanichacks.github.io/mesh-detect-recon/flasher/), then from the app. | Bluetooth, USB, or USB into an OUI SPY Recon; the mesh and Meshtastic LoRa |
+| **OUI SPY Recon** | Its own, updated from the app. | Bluetooth, USB, the mesh. [Coming](#oui-spy-recon). |
+| **Seeed MR60BHA2 mmWave kit** | A mesh radar sensor (see [Mesh radar sensors](#mesh-radar-sensors)). | The mesh |
 
 ## Features
 

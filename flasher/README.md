@@ -9,7 +9,7 @@ ESP32-S3, 8 MB flash) over USB.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: get the app, pick what the board will be (OUI SPY for the app, or a remote node), flash it, set a remote node up on the fleet's mesh over Web Serial, after install, troubleshooting, the Recon teaser, thanks. |
+| `index.html` | The page: get the app, pick what the board will be (OUI SPY for the app, or a remote node), flash it, set a remote node up on the fleet's mesh over Web Serial, after install, troubleshooting, a pointer to the Mesh Detect flasher, the Recon teaser, thanks. |
 | `manifest.json` | ESP Web Tools manifest of the OUI SPY for the app: chip `ESP32-S3`, the four parts and their offsets, the erase prompt, the version. |
 | `node-detector.json`, `node-skyspy.json`, `node-wardrive.json` | The remote nodes' manifests: the same first three parts, then the node's image. |
 | `bootloader.bin` | Second-stage bootloader. |
