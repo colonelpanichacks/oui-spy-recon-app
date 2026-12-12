@@ -45,7 +45,7 @@ A **Detector**, **Sky-Spy** or **Wardriver** node needs no phone of its own. On 
 
 An OUI SPY has no screen, so the app sets up its mesh.
 
-1. **Link it.** **Settings > Connections > Board over Bluetooth**, pick **OUI-SPY &lt;id&gt;** (with its name hidden, `blename off`, it shows that name only for 3 minutes after it powers up), or use **Board on USB**. The first Bluetooth link asks for its 6-digit PIN: **123456** on a new board. Change it with `blepin <6 digits>` (not starting with 0) in the app's **Console** while the board is on USB.
+1. **Link it.** **Settings > Connections > Board over Bluetooth**, pick **OUI-SPY &lt;id&gt;** (with its name hidden, `blename off`, it shows that name only for 3 minutes after it powers up), or use **Board on USB**. The first Bluetooth link asks for its 6-digit PIN: **123456** on a new board. Set your own in **Settings > Pairing PIN**.
 2. **Open Fleet > Board.** The title reads **OUI-SPY · &lt;mode&gt;**, and the **Mesh** group sits under the board's card.
 3. **Mesh > Fleet key.** Type your fleet's key: 8 to 63 characters, no spaces, the same on every node. The row then reads **Set (fingerprint ...)**. Check it matches your other nodes' fingerprint.
 4. **Mesh > On the fleet's mesh.** Switch it on. The board restarts and joins as a remote, and the app links to it again by itself.
