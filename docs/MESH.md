@@ -1,3 +1,5 @@
+[← All guides](../README.md#guides) · [Download the app](INSTALL.md)
+
 <p align="center"><img src="../img/strip.png" alt="" width="100%"></p>
 
 # The mesh
@@ -111,3 +113,5 @@ Video, capture files and logs stay on each board's own USB or Bluetooth link; th
 - **Firmware** goes over the mesh to one node at a time and needs the same fleet key. The app never sends a node another board's image. A remote keeps a new build once it hears the home within 3 minutes of restarting (an OUI SPY on the OUI SPY build, or a Recon, also keeps it when a phone sends it a command over its own link); otherwise it goes back to its old build. A home, or a board with its mesh off, keeps it after a minute.
 
 <p align="center"><img src="../img/strip.png" alt="" width="100%"></p>
+
+[← All guides](../README.md#guides) · [Download the app](INSTALL.md)
