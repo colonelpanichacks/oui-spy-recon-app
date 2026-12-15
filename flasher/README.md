@@ -15,23 +15,23 @@ ESP32-S3, 8 MB flash) over USB.
 | `bootloader.bin` | Second-stage bootloader. |
 | `partitions.bin` | Partition table (8 MB, two app slots). |
 | `boot_app0.bin` | OTA data that boots the first app slot. |
-| `ouispyblue.bin` | The OUI SPY firmware, byte for byte the image the app bundles. |
+| `ouispyblue.bin` | The regular OUI SPY app firmware. Wi-Fi and Bluetooth logging defaults to on when no preference has been saved. |
 | `node-detector.bin`, `node-skyspy.bin`, `node-wardrive.bin` | The remote nodes (the OUI-SPY Detector family), byte for byte the images the app bundles as `detector.bin`, `skyspy.bin`, `wardrive.bin` to update them over the mesh. |
 | `art/` | The app's header art, the board's animals and contour lines, and `recon.jpg`, a render of the OUI SPY Recon. |
 | `.nojekyll` | Pages serves the folder as is. |
 
 All paths in the page and the manifest are relative, so the folder works under any URL.
 
-## Parts (build Dec 12 2026)
+## Parts (build Dec 15 2026)
 
 | Offset | File | Bytes | sha256 |
 |---|---|---|---|
 | `0x0` | `bootloader.bin` | 15,104 | `1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343` |
 | `0x8000` | `partitions.bin` | 3,072 | `1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c` |
 | `0xe000` | `boot_app0.bin` | 8,192 | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
-| `0x10000` | `ouispyblue.bin` | 1,830,064 | `526a873570f087e0556bed337d4c5897c9e9672038cbdcc7a31c7bd7dfe0b848` |
+| `0x10000` | `ouispyblue.bin` | 1,830,064 | `52da32a18680de709e78e3941145e6ee24fb27cac6b4d6216d9df6cf37bbd159` |
 
-The firmware is build `Dec 12 2026 19:02:23`. The remote nodes write the same first three
+The firmware is build `Dec 15 2026 13:47:56`. The remote nodes write the same first three
 parts, then their own image at `0x10000`:
 
 | Node | File | Build | Bytes | sha256 |
