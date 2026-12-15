@@ -4,7 +4,7 @@
 
 # With an OUI SPY
 
-An OUI SPY runs the same modes, with the app as its screen. The screens for the Recon's extra hardware stay in the app, greyed out: FPV, SDR, Sensors, 5 GHz and 802.15.4 in PCAP, the spin sweep, and the Recon's GPS, Wi-Fi and map download.
+An OUI SPY runs the same modes, with the app as its screen. The screens for the Recon's extra hardware stay in the app, greyed out: FPV, SDR, Sensors, 5 GHz and 802.15.4 in PCAP, the spin sweep, and the Recon's GPS, screen, Wi-Fi and SD card.
 
 ## OUI SPY: board and mesh
 
@@ -32,10 +32,10 @@ PCAP with an OUI SPY: it captures 2.4 GHz Wi-Fi (not while AXEOFF or Sky Spy run
 
 ## OUI SPY: settings
 
-Settings with an OUI SPY: it has no GPS and no Wi-Fi network of its own, so the Recon's GPS and Wi-Fi settings stay, greyed out. The phone's GPS goes to it.
+Settings with an OUI SPY: it has no GPS, no screen and no Wi-Fi network of its own, so the Recon's GPS, screen and Wi-Fi settings stay, greyed out. The phone's GPS goes to it.
 
 <img src="../img/walkthrough/43-ouispy-settings.png" width="300" align="left" alt="OUI SPY: settings">
-<table><tr><td width="340" valign="top"><ol><li><b>GPS greyed</b>: The Recon&#x27;s GPS choices, greyed out: an OUI SPY always takes the phone&#x27;s.</li><li><b>Phone GPS</b>: What the OUI SPY uses: this phone&#x27;s position.</li><li><b>Wi-Fi greyed</b>: The Recon&#x27;s Wi-Fi network, for map tiles and FAA lookups: greyed out.</li><li><b>Map download</b>: The Recon&#x27;s card: greyed out too.</li></ol></td></tr></table>
+<table><tr><td width="340" valign="top"><ol><li><b>GPS greyed</b>: The Recon&#x27;s GPS choices, greyed out: an OUI SPY always takes the phone&#x27;s.</li><li><b>Phone GPS</b>: What the OUI SPY uses: this phone&#x27;s position.</li><li><b>Screen greyed</b>: The brightness and battery save of the Recon&#x27;s screen: an OUI SPY has none.</li><li><b>Wi-Fi greyed</b>: The Recon&#x27;s Wi-Fi network: greyed out too.</li></ol></td></tr></table>
 <br clear="left">
 
 [← All guides](../README.md#guides) · [Download the app](INSTALL.md)

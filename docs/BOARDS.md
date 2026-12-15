@@ -28,6 +28,7 @@ The app works with both.
 | Triangulation, with three boards placed on the map | yes | yes |
 | Talk and chat over the mesh | yes, through the app, on the mesh's channel | yes, also from its own button and microphone; on the mesh's channel or one of its own |
 | 5.8 GHz FPV video | | yes |
+| FREEDRIVER: which open Wi-Fi has internet that works | | yes |
 | Grove sensors | | yes |
 | Its own screen, card, GPS, motion sensor, microphone | | yes |
 

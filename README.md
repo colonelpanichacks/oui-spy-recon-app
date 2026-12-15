@@ -45,7 +45,7 @@ Tap a screenshot for a numbered walkthrough. The examples use fictional data.
 </p>
 
 - **Devices** · <a id="alerts-for-a-specific-device"></a>[Device alerts](docs/DETECTIONS.md#alerts-for-a-specific-device) · <a id="flag"></a>[Flag a device](docs/DETECTIONS.md#flag) · <a id="hunt"></a>[Hunting a device](docs/HUNT.md)
-- **Maps and video** · <a id="drones"></a>[Drones](docs/DRONES.md) · <a id="fpv"></a>[FPV video](docs/FPV.md) · <a id="wardrive"></a>[Wardriving](docs/WARDRIVING.md)
+- **Maps and video** · <a id="drones"></a>[Drones](docs/DRONES.md) · <a id="fpv"></a>[FPV video](docs/FPV.md) · <a id="wardrive"></a>[Wardriving](docs/WARDRIVING.md) · <a id="sd-maps"></a>[SD maps](docs/MAP.md#sd-maps) · <a id="freedriver"></a>[FREEDRIVER](docs/WARDRIVING.md#freedriver)
 - <a id="features"></a>[See all features](docs/FEATURES.md)
 
 ## Boards and mesh
