@@ -12,6 +12,10 @@
   <a href="https://colonelpanichacks.github.io/oui-spy-recon-app/flasher/">Flash&nbsp;a&nbsp;board</a>
 </h2>
 
+[0.2.359 source snapshot](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/download/mobile-v0.2.359%2B361/oui-spy-recon-0.2.359-source.zip) · [Cardputer bridge update](docs/CARDPUTER-CELL.md#ads-b-and-ais-in-02359)
+
+The snapshot includes the app, receiver and board firmware sources, Cardputer utilities, and optional game ports. See the licenses and dependency notes inside the archive. The standard firmware includes no games. Game data, third-party logos, and the external PureDOOM header are excluded.
+
 <p align="center">
   <a href="docs/INSTALL.md"><b>Installation guides</b></a> &nbsp;
   <a id="android" href="docs/INSTALL.md#android">Android</a> ·
