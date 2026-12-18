@@ -38,3 +38,7 @@ An OUI SPY on the phone's USB, updating its own firmware: a new build goes over 
 <br clear="left">
 
 [← All guides](../README.md#guides) · [Download the app](INSTALL.md)
+
+## CardputerZero and CellDrive
+
+See the [0.2.357 installation guide](CARDPUTER-CELL.md) for the optional USB bridge and C5 SDR image.
