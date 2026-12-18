@@ -27,3 +27,11 @@ On the original 0.2.357 display firmware, turn Wardrive off before opening **Mod
 The synchronization score is relative. The same physical cell ID can occur in multiple places. Any position shown is the receiver's position. Field sensitivity is unverified.
 
 The separate CellDrive source archive includes GPL-3.0-or-later ESP-SDR sources, ESP-DSP, board files and build instructions. See the included CELL.md for supported bands and test details.
+
+## ADS-B and AIS in 0.2.359
+
+Update the display S3 and the regular OUI Spy bridge S3 together. Leave a working C5 installed. For an existing paired Cardputer, install the [ARM64 app](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/tag/mobile-v0.2.359%2B361), extract the [bridge update](https://github.com/colonelpanichacks/oui-spy-recon-app/releases/download/mobile-v0.2.359%2B361/Cardputer-ADSB-359.zip), and run `bash update.sh` inside the extracted folder as the user who runs the service. The updater backs up the two bridge scripts and restarts the service.
+
+The head unit puts ADS-B and AIS in the top filter row when a Pluto is present locally or reported over mesh. Enabling either internet feed also exposes that filter. Tap to toggle a layer or hold to open its module. **Layers** chooses the base map. **Filters** controls what appears on it.
+
+For mesh ADS-B, close other Pluto sessions and switch off the aircraft internet feed. Tap ADS-B. The bridge sends up to three decoded messages per report. Most aircraft need a pair of position messages before appearing on the map. Reception over the air has not been verified for this build. AIS uses the internet feed and requires a token.
