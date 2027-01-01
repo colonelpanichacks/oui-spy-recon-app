@@ -30,9 +30,9 @@ All paths in the page and the manifest are relative, so the folder works under a
 | `0x0` | `bootloader.bin` | 15,104 | `1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343` |
 | `0x8000` | `partitions.bin` | 3,072 | `1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c` |
 | `0xe000` | `boot_app0.bin` | 8,192 | `f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0` |
-| `0x10000` | `ouispyblue.bin` | 1,791,008 | `3fe5e8983420d8798692939ccf8a18f276e53ea2a42c1879f767f2e0737a5f78` |
+| `0x10000` | `ouispyblue.bin` | 1,781,936 | `ca48ffe2cbb7b594acf8eb2391acde704a4e316325d71495133183c47087786b` |
 
-The firmware is build `Dec 31 2026 16:40`. The remote nodes and the Mesh Detect write the same first three
+The firmware is build `Jan 1 2027 15:19`. The remote nodes and the Mesh Detect write the same first three
 parts, then their own image at `0x10000`:
 
 | Node | File | Build | Bytes | sha256 |
@@ -40,7 +40,7 @@ parts, then their own image at `0x10000`:
 | Detector | `node-detector.bin` | `Nov 5 2026 20:55:34` | 1,407,472 | `f88562a7fc7b51fb7868e267b5a2e05224e093df6ee725a92a99c11a49293b2f` |
 | Sky-Spy | `node-skyspy.bin` | `Nov 17 2026 21:05:37` | 1,407,776 | `ce2241ac58663d6d9ad4e5ea822c43a79b58578b72607e6363f98c191e4138cb` |
 | Wardriver | `node-wardrive.bin` | `Nov 5 2026 20:55:53` | 1,156,384 | `56630e5d7d4db6829e24d9934e519865de94ede96cd9ca22c515739396752e19` |
-| Mesh Detect | `meshdetect.bin` | `Dec 31 2026 16:41` | 1,811,472 | `3c74d3e2965c341ae88b6b0f290f2d51c20ee12656261faa1414b7d72f7708d7` |
+| Mesh Detect | `meshdetect.bin` | `Jan 1 2027 15:19` | 1,803,472 | `8ea12ad1700e272620f596e1c1624252833dc1d517acd0dd8002fb79e9e1426e` |
  The partition table is Arduino-ESP32's
 `default_8MB.csv`: nvs `0x9000`, otadata `0xe000`, app0 `0x10000` and app1 `0x340000`
 (3 MB each), spiffs `0x670000`, coredump `0x7f0000`. USB is only for the first install;
